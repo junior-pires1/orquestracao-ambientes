@@ -1,0 +1,12 @@
+{{- if .Values.pdb.enabled }}
+# Garante um mínimo de pods no ar durante manutenções do cluster
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}
+  labels: {{- include "tarefas-api.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.pdb.minAvailable }}
+  selector:
+    matchLabels: {{- include "tarefas-api.selector" . | nindent 6 }}
+{{- end }}

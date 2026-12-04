@@ -1,0 +1,14 @@
+# DESENVOLVIMENTO: barato e verboso, para o time testar rápido
+ambiente: dev
+replicaCount: 1
+logLevel: debug
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits:   { cpu: 200m, memory: 128Mi }
+quota:
+  enabled: true
+  requestsCpu: "250m"
+  requestsMemory: 256Mi
+  limitsCpu: "500m"
+  limitsMemory: 512Mi
+  pods: "3"

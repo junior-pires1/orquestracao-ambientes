@@ -1,0 +1,27 @@
+# Os 4 ambientes como contêineres locais (mesma imagem, configuração diferente).
+# Uso: docker compose up -d --build   e depois   curl localhost:3001/info  (3002, 3003, 3004)
+name: tarefas-ambientes
+
+x-api: &api
+  build: .
+  image: tarefas-api:local
+  read_only: true
+  restart: unless-stopped
+
+services:
+  dev:
+    <<: *api
+    environment: { AMBIENTE: dev, LOG_LEVEL: debug }
+    ports: ["3001:3000"]
+  homolog:
+    <<: *api
+    environment: { AMBIENTE: homolog, LOG_LEVEL: info }
+    ports: ["3002:3000"]
+  preprod:
+    <<: *api
+    environment: { AMBIENTE: preprod, LOG_LEVEL: info }
+    ports: ["3003:3000"]
+  prod:
+    <<: *api
+    environment: { AMBIENTE: prod, LOG_LEVEL: warn }
+    ports: ["3004:3000"]

@@ -1,0 +1,10 @@
+# Configuração específica do ambiente, injetada como variáveis no contêiner
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels: {{- include "tarefas-api.labels" . | nindent 4 }}
+data:
+  AMBIENTE: {{ .Values.ambiente | quote }}
+  LOG_LEVEL: {{ .Values.logLevel | quote }}
+  APP_VERSION: {{ .Values.appVersion | quote }}

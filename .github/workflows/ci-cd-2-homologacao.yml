@@ -1,0 +1,30 @@
+# =====================================================================
+#  Pipeline individual do ambiente: Homologação
+#  Disparado por push na branch 'homolog'. Usa o processo comum
+#  (_pipeline-ambiente.yml) com a configuração deste ambiente.
+# =====================================================================
+name: "CI/CD · Homologação"
+
+on:
+  push:
+    branches: [homolog]
+  workflow_dispatch:
+
+concurrency:
+  group: cicd-homolog
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Homologação
+    uses: ./.github/workflows/_pipeline-ambiente.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ambiente: homolog
+      environment: homologacao
+      demonstrar_compose: false

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tarefas-api
+description: Chart único da tarefas-api. Cada ambiente (dev, homolog, preprod, prod) muda apenas o arquivo values-<ambiente>.yaml
+type: application
+version: 1.0.0       # versão do CHART
+appVersion: "1.0.0"  # versão da APLICAÇÃO (sobrescrita pelo pipeline)

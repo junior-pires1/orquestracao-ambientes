@@ -1,0 +1,30 @@
+# =====================================================================
+#  Pipeline individual do ambiente: Produção
+#  Disparado por push na branch 'main'. Usa o processo comum
+#  (_pipeline-ambiente.yml) com a configuração deste ambiente.
+# =====================================================================
+name: "CI/CD · Produção"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cicd-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Produção
+    uses: ./.github/workflows/_pipeline-ambiente.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ambiente: prod
+      environment: producao
+      demonstrar_compose: false

@@ -1,0 +1,30 @@
+# =====================================================================
+#  Pipeline individual do ambiente: Pré-produção
+#  Disparado por push na branch 'pre-prod'. Usa o processo comum
+#  (_pipeline-ambiente.yml) com a configuração deste ambiente.
+# =====================================================================
+name: "CI/CD · Pré-produção"
+
+on:
+  push:
+    branches: [pre-prod]
+  workflow_dispatch:
+
+concurrency:
+  group: cicd-preprod
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Pré-produção
+    uses: ./.github/workflows/_pipeline-ambiente.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ambiente: preprod
+      environment: pre-producao
+      demonstrar_compose: false

@@ -1,0 +1,11 @@
+# HOMOLOGAÇÃO: duas réplicas para validar balanceamento e rolling update
+ambiente: homolog
+replicaCount: 2
+logLevel: info
+quota:
+  enabled: true
+  requestsCpu: "500m"
+  requestsMemory: 512Mi
+  limitsCpu: "1"
+  limitsMemory: 1Gi
+  pods: "5"

@@ -1,0 +1,30 @@
+# =====================================================================
+#  Pipeline individual do ambiente: Desenvolvimento
+#  Disparado por push na branch 'dev'. Usa o processo comum
+#  (_pipeline-ambiente.yml) com a configuração deste ambiente.
+# =====================================================================
+name: "CI/CD · Desenvolvimento"
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: cicd-dev
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    name: Desenvolvimento
+    uses: ./.github/workflows/_pipeline-ambiente.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      ambiente: dev
+      environment: desenvolvimento
+      demonstrar_compose: true
